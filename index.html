@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solis Power Systems | Commercial & Residential Solar Installations in Nigeria</title>
+  <meta name="description" content="Engineered hybrid solar and lithium battery installations for homes and businesses across Lagos, Ibadan, and Abuja. 24/7 uninterrupted power with 5-year battery warranty." />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slatebg: '#0F172A',
+            surface: '#FAFAFA',
+            amberbrand: '#D97706',
+            amberhover: '#B45309',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-slate-900 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-slatebg flex items-center justify-center">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-bold text-lg tracking-tight text-slate-900 block">SOLIS POWER</span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 block">Systems & Engineering</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#packages" class="hover:text-slate-900 transition">Solar Packages</a>
+          <a href="#estimator" class="hover:text-slate-900 transition">Load Calculator</a>
+          <a href="#projects" class="hover:text-slate-900 transition">Installations</a>
+          <a href="#faq" class="hover:text-slate-900 transition">FAQ</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="tel:+2348000000000" class="text-sm font-semibold text-slate-700 hover:text-slate-900 px-3 py-2">
+            +234 800 000 0000
+          </a>
+          <a href="https://wa.me/2348000000000?text=Hello%20Solis%20Power%2C%20I%20would%20like%20to%20request%20a%20solar%20site%20audit." target="_blank" class="bg-slatebg hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+            Book Site Audit
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-3">
+      <a href="#packages" class="block text-sm font-medium text-slate-700 py-1.5">Solar Packages</a>
+      <a href="#estimator" class="block text-sm font-medium text-slate-700 py-1.5">Load Calculator</a>
+      <a href="#projects" class="block text-sm font-medium text-slate-700 py-1.5">Installations</a>
+      <a href="#faq" class="block text-sm font-medium text-slate-700 py-1.5">FAQ</a>
+      <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
+        <a href="https://wa.me/2348000000000?text=Hello%20Solis%20Power%2C%20I%20would%20like%20to%20request%20a%20solar%20site%20audit." target="_blank" class="w-full text-center bg-slatebg text-white text-sm font-semibold py-3 rounded-lg">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative bg-white border-b border-slate-200 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Serving Lagos, Ibadan &amp; Abuja • COREN-Certified Engineers
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+            Uninterrupted 24/7 Power. Zero Fuel Costs.
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            We design and install heavy-duty hybrid solar and LiFePO₄ lithium battery systems for Nigerian homes, clinics, and offices. Run your inverter ACs, freezers, and workstations silently—backed by a documented 5-year battery warranty.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a href="https://wa.me/2348000000000?text=Hello%20Solis%20Power%2C%20I%20want%20a%20quote%20for%20a%20solar%20installation." target="_blank" class="inline-flex items-center justify-center gap-2 bg-amberbrand hover:bg-amberhover text-white font-semibold px-6 py-3.5 rounded-lg transition shadow-sm">
+              <span>Get Instant WhatsApp Quote</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+            <a href="#estimator" class="inline-flex items-center justify-center bg-white hover:bg-slate-50 text-slate-900 font-semibold px-6 py-3.5 rounded-lg border border-slate-300 transition">
+              Calculate Your System Size
+            </a>
+          </div>
+
+          <!-- Quick Proof Strip -->
+          <div class="mt-10 pt-8 border-t border-slate-200 grid grid-cols-3 gap-4 max-w-lg">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-slate-900">420+</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Systems Installed</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-slate-900">5 Yrs</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Lithium Warranty</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-slate-900">48 Hrs</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Avg. Installation</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-slate-100">
+            <img
+              src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80"
+              alt="Clean modern solar panel array mounted on a residential roof"
+              class="w-full h-[340px] sm:h-[440px] object-cover"
+            />
+            <!-- Clean Architectural Overlay Card -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Most Popular Setup</p>
+                  <p class="font-display font-bold text-slate-900 text-sm sm:text-base mt-0.5">5.5kVA Hybrid + 10kWh Lithium</p>
+                </div>
+                <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-md">
+                  Runs 1.5HP AC
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 2 SECTIONS WILL GO HERE ================= -->
+
+
+  <!-- ================= BASIC INTERACTIVITY ================= -->
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
