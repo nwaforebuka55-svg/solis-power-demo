@@ -330,7 +330,182 @@
     </div>
   </section>
 
-  <!-- ================= STEP 3 SECTIONS WILL GO HERE ================= -->
+    <!-- ================= INTERACTIVE LOAD ESTIMATOR ================= -->
+  <section id="estimator" class="bg-obsidian text-white py-20 sm:py-28 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+
+      <!-- Section Header -->
+      <div class="max-w-2xl mb-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-3">
+          System Sizing Tool
+        </p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white leading-[1.1]">
+          Estimate your exact solar capacity.
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-neutral-400 leading-relaxed">
+          Select the appliances you want running simultaneously. Our estimator calculates your peak load and recommends the right inverter and lithium storage.
+        </p>
+      </div>
+
+      <!-- Calculator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left: Appliance Counters -->
+        <div class="lg:col-span-7 border border-white/15 divide-y divide-white/10 bg-charcoal">
+          <div id="appliance-list" class="divide-y divide-white/10">
+            <!-- Populated cleanly via JS below -->
+          </div>
+        </div>
+
+        <!-- Right: Live Engineering Output -->
+        <div class="lg:col-span-5 border border-white/15 bg-charcoal p-7 sm:p-9 lg:sticky lg:top-28">
+          <div class="flex items-center justify-between border-b border-white/10 pb-5">
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">Recommended Spec</span>
+            <span id="calc-watts-badge" class="text-xs font-semibold text-amber-400">1,850W Peak Load</span>
+          </div>
+
+          <div class="py-7 border-b border-white/10">
+            <h3 id="calc-system-name" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              5.5kVA Executive Hybrid
+            </h3>
+            <p id="calc-system-spec" class="mt-2 text-sm text-neutral-400">
+              10kWh LiFePO₄ Lithium &middot; 10 &times; 550W Panels
+            </p>
+            <p id="calc-system-note" class="mt-4 text-sm text-neutral-300 leading-relaxed">
+              Sized with a 30% engineering safety margin so your inverter never trips on surge startup.
+            </p>
+          </div>
+
+          <!-- Selected Summary -->
+          <div class="py-6 border-b border-white/10">
+            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500 mb-3">Active Load Profile</p>
+            <p id="calc-summary-text" class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              1× Inverter AC (1.5HP), 1× Fridge / Freezer, 1× Lights, Fans &amp; TVs, 1× Starlink &amp; Laptops
+            </p>
+          </div>
+
+          <!-- Dynamic WhatsApp CTA -->
+          <div class="pt-7 space-y-3">
+            <a id="calc-whatsapp-btn" href="#" target="_blank" class="block w-full text-center bg-white hover:bg-neutral-200 text-obsidian font-semibold text-sm py-4 rounded-sm transition-colors">
+              Send This Spec to an Engineer
+            </a>
+            <button id="calc-reset-btn" type="button" class="block w-full text-center border border-white/15 hover:border-white/40 text-neutral-300 hover:text-white text-xs font-medium uppercase tracking-[0.14em] py-3 rounded-sm transition-colors">
+              Reset Selection
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Load Estimator Logic -->
+  <script>
+    (function () {
+      const appliances = [
+        { id: 'ac', name: 'Inverter AC (1.5HP)', detail: 'Energy-saving split unit', watts: 1100, qty: 1, max: 10 },
+        { id: 'fridge', name: 'Refrigerator / Deep Freezer', detail: 'Standard residential cooling', watts: 250, qty: 1, max: 6 },
+        { id: 'homebase', name: 'Lights, Fans & Smart TVs', detail: 'Per bedroom / living zone', watts: 300, qty: 1, max: 8 },
+        { id: 'work', name: 'Starlink, Router & Workstations', detail: 'Home office / studio setup', watts: 200, qty: 1, max: 10 },
+        { id: 'pump', name: 'Borehole / Pumping Machine', detail: '1HP – 1.5HP intermittent load', watts: 1000, qty: 0, max: 3 },
+        { id: 'kitchen', name: 'Microwave / Washing Machine', detail: 'Heavy domestic appliance', watts: 1200, qty: 0, max: 4 }
+      ];
+
+      const listEl = document.getElementById('appliance-list');
+      const wattsEl = document.getElementById('calc-watts-badge');
+      const nameEl = document.getElementById('calc-system-name');
+      const specEl = document.getElementById('calc-system-spec');
+      const noteEl = document.getElementById('calc-system-note');
+      const summaryEl = document.getElementById('calc-summary-text');
+      const waBtn = document.getElementById('calc-whatsapp-btn');
+      const resetBtn = document.getElementById('calc-reset-btn');
+
+      function renderList() {
+        listEl.innerHTML = appliances.map((item, idx) => `
+          <div class="flex items-center justify-between gap-4 p-5 sm:p-6">
+            <div>
+              <p class="font-medium text-sm sm:text-base text-white">${item.name}</p>
+              <p class="text-xs text-neutral-400 mt-0.5">${item.detail} &middot; ~${item.watts}W each</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" data-idx="${idx}" data-delta="-1" aria-label="Decrease ${item.name}" class="calc-step w-9 h-9 border border-white/20 hover:border-white text-white flex items-center justify-center text-base transition-colors">−</button>
+              <span class="w-6 text-center font-display font-semibold text-sm text-white">${item.qty}</span>
+              <button type="button" data-idx="${idx}" data-delta="1" aria-label="Increase ${item.name}" class="calc-step w-9 h-9 border border-white/20 hover:border-white text-white flex items-center justify-center text-base transition-colors">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.calc-step').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            const delta = Number(btn.dataset.delta);
+            const next = appliances[idx].qty + delta;
+            if (next >= 0 && next <= appliances[idx].max) {
+              appliances[idx].qty = next;
+              renderList();
+              updateCalculation();
+            }
+          });
+        });
+      }
+
+      function updateCalculation() {
+        const totalWatts = appliances.reduce((sum, item) => sum + (item.watts * item.qty), 0);
+        const selected = appliances.filter(item => item.qty > 0);
+
+        wattsEl.textContent = `${totalWatts.toLocaleString()}W Peak Load`;
+
+        let systemName = '3.5kVA Hybrid System';
+        let systemSpec = '5kWh LiFePO₄ Lithium · 6 × 550W Panels';
+        let systemNote = 'Ideal for apartments and essential backup without heavy cooling loads.';
+
+        if (totalWatts === 0) {
+          systemName = 'Select Appliances';
+          systemSpec = 'Adjust the counters to size your system';
+          systemNote = 'Add at least one load item to receive a tailored inverter and battery recommendation.';
+        } else if (totalWatts > 1600 && totalWatts <= 3800) {
+          systemName = '5.5kVA Executive Hybrid';
+          systemSpec = '10kWh LiFePO₄ Lithium · 10 × 550W Panels';
+          systemNote = 'Sized with a 30% engineering safety margin so your inverter handles AC startup surges smoothly.';
+        } else if (totalWatts > 3800 && totalWatts <= 7500) {
+          systemName = '10kVA Estate System';
+          systemSpec = '20kWh LiFePO₄ Lithium · 16 × 550W Panels';
+          systemNote = 'Built for multi-AC duplexes and clinics requiring uninterrupted 24/7 heavy load coverage.';
+        } else if (totalWatts > 7500) {
+          systemName = '15kVA – 30kVA+ Commercial';
+          systemSpec = '30kWh+ Modular Lithium · Custom Array';
+          systemNote = 'Requires a physical three-phase load audit to design custom battery banking and roof mounting.';
+        }
+
+        nameEl.textContent = systemName;
+        specEl.textContent = systemSpec;
+        noteEl.textContent = systemNote;
+
+        const summaryList = selected.length
+          ? selected.map(i => `${i.qty}× ${i.name}`).join(', ')
+          : 'No appliances selected yet.';
+        summaryEl.textContent = summaryList;
+
+        const waMessage = totalWatts > 0
+          ? `Hello Solis Power, I used your load calculator.\n\nRecommended: ${systemName} (${systemSpec})\nEstimated Peak Load: ${totalWatts}W\nAppliances: ${summaryList}\n\nPlease share pricing and next steps for a site audit.`
+          : 'Hello Solis Power, I would like help sizing a solar system for my property.';
+
+        waBtn.href = `https://wa.me/2348000000000?text=${encodeURIComponent(waMessage)}`;
+      }
+
+      resetBtn.addEventListener('click', () => {
+        appliances.forEach(item => item.qty = 0);
+        renderList();
+        updateCalculation();
+      });
+
+      renderList();
+      updateCalculation();
+    })();
+  </script>
+
+  <!-- ================= STEP 4 SECTIONS WILL GO HERE ================= -->
+
 
 
   <script>
