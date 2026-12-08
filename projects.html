@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commissioned Projects | Solis Power Systems</title>
+  <meta name="description" content="Explore residential and commercial hybrid solar and LiFePO4 lithium installations commissioned by Solis Power Systems across Lagos, Ibadan, and Abuja." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#141414',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-obsidian font-sans antialiased selection:bg-obsidian selection:text-white">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 text-white">
+          <span class="font-display font-bold text-xl tracking-[0.14em] uppercase">SOLIS</span>
+          <span class="hidden sm:inline-block h-4 w-px bg-white/30"></span>
+          <span class="hidden sm:inline-block text-xs font-medium tracking-wider uppercase text-white/70">Power Systems</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-white/70">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="systems.html" class="hover:text-white transition-colors">Systems</a>
+          <a href="projects.html" class="text-white">Projects</a>
+          <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-5">
+          <a href="tel:+2348000000000" class="text-sm font-medium text-white/80 hover:text-white transition-colors">
+            +234 800 000 0000
+          </a>
+          <a href="contact.html" class="bg-white text-obsidian hover:bg-neutral-200 text-sm font-semibold px-5 py-2.5 rounded-sm transition-colors">
+            Book Site Audit
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden text-white p-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian border-b border-white/10 px-6 py-6 space-y-4">
+      <a href="index.html" class="block text-sm font-medium text-white/80 py-1.5">Home</a>
+      <a href="systems.html" class="block text-sm font-medium text-white/80 py-1.5">Systems</a>
+      <a href="projects.html" class="block text-sm font-semibold text-white py-1.5">Projects</a>
+      <a href="contact.html" class="block text-sm font-medium text-white/80 py-1.5">Contact</a>
+      <div class="pt-4 border-t border-white/10">
+        <a href="contact.html" class="block w-full text-center bg-white text-obsidian text-sm font-semibold py-3 rounded-sm">
+          Book Site Audit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= PAGE HEADER ================= -->
+  <section class="bg-obsidian text-white py-16 sm:py-24 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-4">
+        Commissioned Portfolio
+      </p>
+      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.06] max-w-3xl">
+        Proven deployments across residences, clinics, and estates.
+      </h1>
+      <p class="mt-5 text-base sm:text-lg text-neutral-400 max-w-2xl leading-relaxed">
+        Every system is load-tested, documented, and built with concealed conduit work and Grade-A LiFePO₄ lithium storage.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FILTERABLE PROJECT GRID ================= -->
+  <section class="bg-white py-16 sm:py-24 border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+
+      <!-- Sharp Monochrome Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-10 mb-12 border-b border-neutral-200">
+        <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" class="filter-btn bg-obsidian text-white border border-obsidian text-xs font-semibold uppercase tracking-[0.14em] px-5 py-3 rounded-sm transition-colors">
+            All Projects (6)
+          </button>
+          <button type="button" data-filter="residential" class="filter-btn bg-white text-obsidian border border-neutral-300 hover:border-obsidian text-xs font-semibold uppercase tracking-[0.14em] px-5 py-3 rounded-sm transition-colors">
+            Residential (3)
+          </button>
+          <button type="button" data-filter="commercial" class="filter-btn bg-white text-obsidian border border-neutral-300 hover:border-obsidian text-xs font-semibold uppercase tracking-[0.14em] px-5 py-3 rounded-sm transition-colors">
+            Commercial (3)
+          </button>
+        </div>
+
+        <p id="project-count" class="text-xs font-medium uppercase tracking-[0.14em] text-neutral-500">
+          Showing 6 Commissioned Sites
+        </p>
+      </div>
+
+      <!-- 3-Column Case Study Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Case Study 1: Residential -->
+        <article data-category="residential" class="project-card group border border-neutral-200 bg-white flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden bg-neutral-100 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+                alt="5-bedroom detached residence solar installation in Lekki Phase 1"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
+                <span>Lekki Phase 1, Lagos</span>
+                <span class="text-obsidian">10kVA / 20kWh</span>
+              </div>
+              <h2 class="font-display text-xl font-bold text-obsidian">
+                5-Bedroom Detached Residence
+              </h2>
+              <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed">
+                Full off-grid hybrid setup carrying three 1.5HP inverter ACs, borehole pump, and kitchen appliances. Reduced monthly diesel spend by ₦420,000.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 sm:px-7 py-4 border-t border-neutral-200 flex items-center justify-between text-xs font-medium text-neutral-500">
+            <span>Residential</span>
+            <span class="text-obsidian font-semibold">48-Hour Deployment</span>
+          </div>
+        </article>
+
+        <!-- Case Study 2: Commercial -->
+        <article data-category="commercial" class="project-card group border border-neutral-200 bg-white flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden bg-neutral-100 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80"
+                alt="Private diagnostic and dental clinic solar array in Bodija, Ibadan"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
+                <span>Bodija, Ibadan</span>
+                <span class="text-obsidian">15kVA / 30kWh</span>
+              </div>
+              <h2 class="font-display text-xl font-bold text-obsidian">
+                Private Diagnostic &amp; Dental Clinic
+              </h2>
+              <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed">
+                Zero-downtime medical backup powering imaging suites, autoclaves, and reception cooling with seamless grid-to-solar transition.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 sm:px-7 py-4 border-t border-neutral-200 flex items-center justify-between text-xs font-medium text-neutral-500">
+            <span>Commercial</span>
+            <span class="text-obsidian font-semibold">3-Day Deployment</span>
+          </div>
+        </article>
+
+        <!-- Case Study 3: Residential -->
+        <article data-category="residential" class="project-card group border border-neutral-200 bg-white flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden bg-neutral-100 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=900&q=80"
+                alt="Executive terrace duplex solar installation in Maitama, Abuja"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
+                <span>Maitama, Abuja</span>
+                <span class="text-obsidian">5.5kVA / 10kWh</span>
+              </div>
+              <h2 class="font-display text-xl font-bold text-obsidian">
+                Executive Terrace Duplex
+              </h2>
+              <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed">
+                Concealed roof-rail mounting with wall-mounted LiFePO₄ lithium bank powering two inverter ACs and home workstations silently.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 sm:px-7 py-4 border-t border-neutral-200 flex items-center justify-between text-xs font-medium text-neutral-500">
+            <span>Residential</span>
+            <span class="text-obsidian font-semibold">36-Hour Deployment</span>
+          </div>
+        </article>
+
+        <!-- Case Study 4: Commercial -->
+        <article data-category="commercial" class="project-card group border border-neutral-200 bg-white flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden bg-neutral-100 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=900&q=80"
+                alt="Corporate office solar installation in Ikeja GRA, Lagos"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
+                <span>Ikeja GRA, Lagos</span>
+                <span class="text-obsidian">20kVA / 40kWh</span>
+              </div>
+              <h2 class="font-display text-xl font-bold text-obsidian">
+                Law Firm &amp; Corporate Office
+              </h2>
+              <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed">
+                Three-phase hybrid system powering 24 workstations, server rack, and conference cooling—eliminating generator noise during client meetings.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 sm:px-7 py-4 border-t border-neutral-200 flex items-center justify-between text-xs font-medium text-neutral-500">
+            <span>Commercial</span>
+            <span class="text-obsidian font-semibold">4-Day Deployment</span>
+          </div>
+        </article>
+
+        <!-- Case Study 5: Residential -->
+        <article data-category="residential" class="project-card group border border-neutral-200 bg-white flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden bg-neutral-100 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
+                alt="4-bedroom home solar array in Jericho, Ibadan"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
+                <span>Jericho, Ibadan</span>
+                <span class="text-obsidian">5.5kVA / 10kWh</span>
+              </div>
+              <h2 class="font-display text-xl font-bold text-obsidian">
+                4-Bedroom Corner-Piece Home
+              </h2>
+              <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed">
+                High-efficiency 10-panel array paired with 10kWh lithium storage for uninterrupted overnight cooling, deep freezer, and Starlink uptime.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 sm:px-7 py-4 border-t border-neutral-200 flex items-center justify-between text-xs font-medium text-neutral-500">
+            <span>Residential</span>
+            <span class="text-obsidian font-semibold">48-Hour Deployment</span>
+          </div>
+        </article>
+
+        <!-- Case Study 6: Commercial -->
+        <article data-category="commercial" class="project-card group border border-neutral-200 bg-white flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden bg-neutral-100 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=900&q=80"
+                alt="Commercial cold-chain pharmacy solar array in Wuse II, Abuja"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-neutral-500 font-semibold mb-3">
+                <span>Wuse II, Abuja</span>
+                <span class="text-obsidian">30kVA / 60kWh</span>
+              </div>
+              <h2 class="font-display text-xl font-bold text-obsidian">
+                24-Hour Pharmacy &amp; Cold-Chain Hub
+              </h2>
+              <p class="mt-2.5 text-sm text-neutral-600 leading-relaxed">
+                Heavy-duty modular lithium bank keeping vaccine chillers, retail lighting, and POS systems running 24/7 with automated generator sync.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 sm:px-7 py-4 border-t border-neutral-200 flex items-center justify-between text-xs font-medium text-neutral-500">
+            <span>Commercial</span>
+            <span class="text-obsidian font-semibold">5-Day Deployment</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING CTA & FOOTER ================= -->
+  <footer class="bg-obsidian text-white">
+    <div class="border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 py-16 sm:py-20 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-3">
+            Next Deployment
+          </p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em]">
+            Want similar results for your property or facility?
+          </h2>
+        </div>
+        <a href="contact.html" class="inline-flex items-center justify-center bg-white hover:bg-neutral-200 text-obsidian font-semibold text-sm px-8 py-4 rounded-sm transition-colors shrink-0">
+          Schedule a Site Audit
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+      <p>&copy; 2026 Solis Power Systems Ltd. All rights reserved.</p>
+      <div class="flex items-center gap-6 text-neutral-400">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="systems.html" class="hover:text-white">Systems</a>
+        <a href="projects.html" class="hover:text-white">Projects</a>
+        <a href="contact.html" class="hover:text-white">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Project Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    const countEl = document.getElementById('project-count');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        // Update active button state
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-obsidian', 'text-white', 'border-obsidian');
+          b.classList.add('bg-white', 'text-obsidian', 'border-neutral-300');
+        });
+        btn.classList.add('bg-obsidian', 'text-white', 'border-obsidian');
+        btn.classList.remove('bg-white', 'text-obsidian', 'border-neutral-300');
+
+        // Filter cards
+        let visible = 0;
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+
+        countEl.textContent = `Showing ${visible} Commissioned ${visible === 1 ? 'Site' : 'Sites'}`;
+      });
+    });
+  </script>
+</body>
+</html>
