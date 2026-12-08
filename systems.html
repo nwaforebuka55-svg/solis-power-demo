@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Systems &amp; Specs | Solis Power Systems</title>
+  <meta name="description" content="Explore Solis Power Systems hybrid solar packages, LiFePO4 battery specifications, and our interactive load calculator." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#141414',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-obsidian font-sans antialiased selection:bg-obsidian selection:text-white">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 text-white">
+          <span class="font-display font-bold text-xl tracking-[0.14em] uppercase">SOLIS</span>
+          <span class="hidden sm:inline-block h-4 w-px bg-white/30"></span>
+          <span class="hidden sm:inline-block text-xs font-medium tracking-wider uppercase text-white/70">Power Systems</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-white/70">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="systems.html" class="text-white">Systems</a>
+          <a href="projects.html" class="hover:text-white transition-colors">Projects</a>
+          <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-5">
+          <a href="tel:+2348000000000" class="text-sm font-medium text-white/80 hover:text-white transition-colors">
+            +234 800 000 0000
+          </a>
+          <a href="contact.html" class="bg-white text-obsidian hover:bg-neutral-200 text-sm font-semibold px-5 py-2.5 rounded-sm transition-colors">
+            Book Site Audit
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden text-white p-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian border-b border-white/10 px-6 py-6 space-y-4">
+      <a href="index.html" class="block text-sm font-medium text-white/80 py-1.5">Home</a>
+      <a href="systems.html" class="block text-sm font-semibold text-white py-1.5">Systems</a>
+      <a href="projects.html" class="block text-sm font-medium text-white/80 py-1.5">Projects</a>
+      <a href="contact.html" class="block text-sm font-medium text-white/80 py-1.5">Contact</a>
+      <div class="pt-4 border-t border-white/10">
+        <a href="contact.html" class="block w-full text-center bg-white text-obsidian text-sm font-semibold py-3 rounded-sm">
+          Book Site Audit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= PAGE HEADER ================= -->
+  <section class="bg-obsidian text-white py-16 sm:py-24 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-4">
+        Systems &amp; Specifications
+      </p>
+      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.06] max-w-3xl">
+        Engineered hardware built for 24/7 Nigerian loads.
+      </h1>
+      <p class="mt-5 text-base sm:text-lg text-neutral-400 max-w-2xl leading-relaxed">
+        Compare our core residential and commercial configurations, review component specifications, or calculate your exact capacity below.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= TECHNICAL COMPARISON MATRIX ================= -->
+  <section class="bg-white py-20 sm:py-24 border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-600 mb-2">
+          Specification Matrix
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-obsidian">
+          Side-by-side system architecture.
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto border border-neutral-200">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">
+              <th class="p-5">Specification</th>
+              <th class="p-5 text-obsidian">3.5kVA Essential</th>
+              <th class="p-5 bg-obsidian text-white">5.5kVA Executive</th>
+              <th class="p-5 text-obsidian">10kVA – 30kVA+</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-200 text-sm">
+            <tr>
+              <td class="p-5 font-semibold text-neutral-600">Ideal Property</td>
+              <td class="p-5 text-obsidian">1–2 Bed Flats &amp; Studios</td>
+              <td class="p-5 bg-neutral-50 font-medium text-obsidian">3–4 Bed Duplexes</td>
+              <td class="p-5 text-obsidian">Estates, Clinics &amp; Offices</td>
+            </tr>
+            <tr>
+              <td class="p-5 font-semibold text-neutral-600">Lithium Storage</td>
+              <td class="p-5 text-obsidian">5kWh LiFePO₄ (48V)</td>
+              <td class="p-5 bg-neutral-50 font-medium text-obsidian">10kWh LiFePO₄ (48V)</td>
+              <td class="p-5 text-obsidian">20kWh – 60kWh Modular</td>
+            </tr>
+            <tr>
+              <td class="p-5 font-semibold text-neutral-600">Solar Array</td>
+              <td class="p-5 text-obsidian">6 &times; 550W Monocrystalline</td>
+              <td class="p-5 bg-neutral-50 font-medium text-obsidian">10 &times; 550W Monocrystalline</td>
+              <td class="p-5 text-obsidian">16 – 48 &times; 550W Tier-1</td>
+            </tr>
+            <tr>
+              <td class="p-5 font-semibold text-neutral-600">AC &amp; Heavy Loads</td>
+              <td class="p-5 text-neutral-500">Fridge, TVs, Starlink, Fans</td>
+              <td class="p-5 bg-neutral-50 font-medium text-obsidian">1–2 Inverter ACs + Pump</td>
+              <td class="p-5 text-obsidian">Multi-AC + 3-Phase Loads</td>
+            </tr>
+            <tr>
+              <td class="p-5 font-semibold text-neutral-600">Battery Warranty</td>
+              <td class="p-5 text-obsidian">5 Years (6,000+ Cycles)</td>
+              <td class="p-5 bg-neutral-50 font-medium text-obsidian">5 Years (6,000+ Cycles)</td>
+              <td class="p-5 text-obsidian">5–7 Years Commercial SLA</td>
+            </tr>
+            <tr>
+              <td class="p-5 font-semibold text-neutral-600">Commissioning</td>
+              <td class="p-5 text-obsidian">24 Hours</td>
+              <td class="p-5 bg-neutral-50 font-medium text-obsidian">24 – 48 Hours</td>
+              <td class="p-5 text-obsidian">3 – 5 Working Days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE LOAD CALCULATOR ================= -->
+  <section id="estimator" class="bg-obsidian text-white py-20 sm:py-28 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <div class="max-w-2xl mb-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-3">
+          System Sizing Tool
+        </p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white leading-[1.1]">
+          Calculate your exact capacity.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="lg:col-span-7 border border-white/15 divide-y divide-white/10 bg-charcoal">
+          <div id="appliance-list" class="divide-y divide-white/10"></div>
+        </div>
+
+        <div class="lg:col-span-5 border border-white/15 bg-charcoal p-7 sm:p-9 lg:sticky lg:top-28">
+          <div class="flex items-center justify-between border-b border-white/10 pb-5">
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">Recommended Spec</span>
+            <span id="calc-watts-badge" class="text-xs font-semibold text-amber-400">1,850W Peak Load</span>
+          </div>
+
+          <div class="py-7 border-b border-white/10">
+            <h3 id="calc-system-name" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              5.5kVA Executive Hybrid
+            </h3>
+            <p id="calc-system-spec" class="mt-2 text-sm text-neutral-400">
+              10kWh LiFePO₄ Lithium &middot; 10 &times; 550W Panels
+            </p>
+            <p id="calc-system-note" class="mt-4 text-sm text-neutral-300 leading-relaxed"></p>
+          </div>
+
+          <div class="py-6 border-b border-white/10">
+            <p class="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500 mb-3">Active Load Profile</p>
+            <p id="calc-summary-text" class="text-xs sm:text-sm text-neutral-300 leading-relaxed"></p>
+          </div>
+
+          <div class="pt-7 space-y-3">
+            <a id="calc-whatsapp-btn" href="#" target="_blank" class="block w-full text-center bg-white hover:bg-neutral-200 text-obsidian font-semibold text-sm py-4 rounded-sm transition-colors">
+              Send This Spec to an Engineer
+            </a>
+            <button id="calc-reset-btn" type="button" class="block w-full text-center border border-white/15 hover:border-white/40 text-neutral-300 hover:text-white text-xs font-medium uppercase tracking-[0.14em] py-3 rounded-sm transition-colors">
+              Reset Selection
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-obsidian text-white">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 py-14">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>&copy; 2026 Solis Power Systems Ltd. All rights reserved.</p>
+        <div class="flex items-center gap-6 text-neutral-400">
+          <a href="index.html" class="hover:text-white">Home</a>
+          <a href="systems.html" class="hover:text-white">Systems</a>
+          <a href="projects.html" class="hover:text-white">Projects</a>
+          <a href="contact.html" class="hover:text-white">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    (function () {
+      const appliances = [
+        { name: 'Inverter AC (1.5HP)', detail: 'Energy-saving split unit', watts: 1100, qty: 1, max: 10 },
+        { name: 'Refrigerator / Deep Freezer', detail: 'Standard residential cooling', watts: 250, qty: 1, max: 6 },
+        { name: 'Lights, Fans & Smart TVs', detail: 'Per bedroom / living zone', watts: 300, qty: 1, max: 8 },
+        { name: 'Starlink, Router & Workstations', detail: 'Home office / studio setup', watts: 200, qty: 1, max: 10 },
+        { name: 'Borehole / Pumping Machine', detail: '1HP – 1.5HP intermittent load', watts: 1000, qty: 0, max: 3 },
+        { name: 'Microwave / Washing Machine', detail: 'Heavy domestic appliance', watts: 1200, qty: 0, max: 4 }
+      ];
+
+      const listEl = document.getElementById('appliance-list');
+      const wattsEl = document.getElementById('calc-watts-badge');
+      const nameEl = document.getElementById('calc-system-name');
+      const specEl = document.getElementById('calc-system-spec');
+      const noteEl = document.getElementById('calc-system-note');
+      const summaryEl = document.getElementById('calc-summary-text');
+      const waBtn = document.getElementById('calc-whatsapp-btn');
+      const resetBtn = document.getElementById('calc-reset-btn');
+
+      function renderList() {
+        listEl.innerHTML = appliances.map((item, idx) => `
+          <div class="flex items-center justify-between gap-4 p-5 sm:p-6">
+            <div>
+              <p class="font-medium text-sm sm:text-base text-white">${item.name}</p>
+              <p class="text-xs text-neutral-400 mt-0.5">${item.detail} &middot; ~${item.watts}W each</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" data-idx="${idx}" data-delta="-1" class="calc-step w-9 h-9 border border-white/20 hover:border-white text-white flex items-center justify-center text-base">−</button>
+              <span class="w-6 text-center font-display font-semibold text-sm text-white">${item.qty}</span>
+              <button type="button" data-idx="${idx}" data-delta="1" class="calc-step w-9 h-9 border border-white/20 hover:border-white text-white flex items-center justify-center text-base">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.calc-step').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            const next = appliances[idx].qty + Number(btn.dataset.delta);
+            if (next >= 0 && next <= appliances[idx].max) {
+              appliances[idx].qty = next;
+              renderList();
+              updateCalc();
+            }
+          });
+        });
+      }
+
+      function updateCalc() {
+        const total = appliances.reduce((s, i) => s + i.watts * i.qty, 0);
+        const active = appliances.filter(i => i.qty > 0);
+        wattsEl.textContent = `${total.toLocaleString()}W Peak Load`;
+
+        let sName = '3.5kVA Hybrid System', sSpec = '5kWh LiFePO₄ Lithium · 6 × 550W Panels', sNote = 'Ideal for apartments and essential backup.';
+        if (total === 0) { sName = 'Select Appliances'; sSpec = 'Adjust counters to size your system'; sNote = 'Add at least one appliance to get a recommendation.'; }
+        else if (total > 1600 && total <= 3800) { sName = '5.5kVA Executive Hybrid'; sSpec = '10kWh LiFePO₄ Lithium · 10 × 550W Panels'; sNote = 'Includes a 30% safety margin for AC startup surges.'; }
+        else if (total > 3800 && total <= 7500) { sName = '10kVA Estate System'; sSpec = '20kWh LiFePO₄ Lithium · 16 × 550W Panels'; sNote = 'Built for multi-AC duplexes and clinics.'; }
+        else if (total > 7500) { sName = '15kVA – 30kVA+ Commercial'; sSpec = '30kWh+ Modular Lithium · Custom Array'; sNote = 'Requires a physical three-phase load audit.'; }
+
+        nameEl.textContent = sName;
+        specEl.textContent = sSpec;
+        noteEl.textContent = sNote;
+        const summary = active.length ? active.map(i => `${i.qty}× ${i.name}`).join(', ') : 'No appliances selected.';
+        summaryEl.textContent = summary;
+
+        const msg = total > 0
+          ? `Hello Solis Power, I used your systems calculator.\n\nRecommended: ${sName} (${sSpec})\nPeak Load: ${total}W\nAppliances: ${summary}`
+          : 'Hello Solis Power, I need help sizing a solar system.';
+        waBtn.href = `https://wa.me/2348000000000?text=${encodeURIComponent(msg)}`;
+      }
+
+      resetBtn.addEventListener('click', () => { appliances.forEach(i => i.qty = 0); renderList(); updateCalc(); });
+      renderList();
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>
