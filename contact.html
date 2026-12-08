@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Site Audit &amp; Contact | Solis Power Systems</title>
+  <meta name="description" content="Schedule a physical solar load audit or speak directly with our engineering desks in Lagos, Ibadan, and Abuja." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#141414',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-obsidian font-sans antialiased selection:bg-obsidian selection:text-white">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 text-white">
+          <span class="font-display font-bold text-xl tracking-[0.14em] uppercase">SOLIS</span>
+          <span class="hidden sm:inline-block h-4 w-px bg-white/30"></span>
+          <span class="hidden sm:inline-block text-xs font-medium tracking-wider uppercase text-white/70">Power Systems</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-white/70">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="systems.html" class="hover:text-white transition-colors">Systems</a>
+          <a href="projects.html" class="hover:text-white transition-colors">Projects</a>
+          <a href="contact.html" class="text-white">Contact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-5">
+          <a href="tel:+2348000000000" class="text-sm font-medium text-white/80 hover:text-white transition-colors">
+            +234 800 000 0000
+          </a>
+          <a href="https://wa.me/2348000000000?text=Hello%20Solis%20Power%2C%20I%20would%20like%20to%20book%20a%20site%20audit." target="_blank" class="bg-white text-obsidian hover:bg-neutral-200 text-sm font-semibold px-5 py-2.5 rounded-sm transition-colors">
+            WhatsApp Desk
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden text-white p-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian border-b border-white/10 px-6 py-6 space-y-4">
+      <a href="index.html" class="block text-sm font-medium text-white/80 py-1.5">Home</a>
+      <a href="systems.html" class="block text-sm font-medium text-white/80 py-1.5">Systems</a>
+      <a href="projects.html" class="block text-sm font-medium text-white/80 py-1.5">Projects</a>
+      <a href="contact.html" class="block text-sm font-semibold text-white py-1.5">Contact</a>
+      <div class="pt-4 border-t border-white/10">
+        <a href="https://wa.me/2348000000000?text=Hello%20Solis%20Power%2C%20I%20would%20like%20to%20book%20a%20site%20audit." target="_blank" class="block w-full text-center bg-white text-obsidian text-sm font-semibold py-3 rounded-sm">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= PAGE HEADER ================= -->
+  <section class="bg-obsidian text-white py-16 sm:py-24 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-4">
+        Engineering Consultation
+      </p>
+      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.06] max-w-3xl">
+        Schedule a physical site audit.
+      </h1>
+      <p class="mt-5 text-base sm:text-lg text-neutral-400 max-w-2xl leading-relaxed">
+        Share your property details below. Your brief routes directly to our regional engineering desk on WhatsApp for same-day scheduling.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= AUDIT FORM & REGIONAL OFFICES ================= -->
+  <section class="bg-white py-16 sm:py-24 border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left: Structured Audit Request Form -->
+        <div class="lg:col-span-7">
+          <div class="border border-neutral-200 p-7 sm:p-10 bg-white">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-obsidian">
+              Site Audit Brief
+            </h2>
+            <p class="mt-2 text-sm text-neutral-600">
+              Complete the fields below to generate a pre-filled audit request directly to our lead engineer.
+            </p>
+
+            <form id="audit-form" class="mt-8 space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="client-name" class="block text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600 mb-2">
+                    Full Name *
+                  </label>
+                  <input
+                    id="client-name"
+                    type="text"
+                    required
+                    placeholder="e.g. Dr. Tunde Adeyemi"
+                    class="w-full border border-neutral-300 focus:border-obsidian focus:outline-none px-4 py-3.5 text-sm text-obsidian rounded-sm transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="client-phone" class="block text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600 mb-2">
+                    Phone / WhatsApp *
+                  </label>
+                  <input
+                    id="client-phone"
+                    type="tel"
+                    required
+                    placeholder="e.g. 0803 000 0000"
+                    class="w-full border border-neutral-300 focus:border-obsidian focus:outline-none px-4 py-3.5 text-sm text-obsidian rounded-sm transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="client-city" class="block text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600 mb-2">
+                    Property Location *
+                  </label>
+                  <select
+                    id="client-city"
+                    required
+                    class="w-full border border-neutral-300 focus:border-obsidian focus:outline-none px-4 py-3.5 text-sm text-obsidian bg-white rounded-sm transition-colors"
+                  >
+                    <option value="Lagos">Lagos</option>
+                    <option value="Ibadan">Ibadan</option>
+                    <option value="Abuja">Abuja</option>
+                    <option value="Other Nigerian State">Other Nigerian State</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="property-type" class="block text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600 mb-2">
+                    Property Type *
+                  </label>
+                  <select
+                    id="property-type"
+                    required
+                    class="w-full border border-neutral-300 focus:border-obsidian focus:outline-none px-4 py-3.5 text-sm text-obsidian bg-white rounded-sm transition-colors"
+                  >
+                    <option value="Residential Duplex / Estate">Residential Duplex / Estate</option>
+                    <option value="Apartment / Flat">Apartment / Flat</option>
+                    <option value="Private Clinic / Pharmacy">Private Clinic / Pharmacy</option>
+                    <option value="Corporate Office / Commercial">Corporate Office / Commercial</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="target-system" class="block text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600 mb-2">
+                  Target System Capacity
+                </label>
+                <select
+                  id="target-system"
+                  class="w-full border border-neutral-300 focus:border-obsidian focus:outline-none px-4 py-3.5 text-sm text-obsidian bg-white rounded-sm transition-colors"
+                >
+                  <option value="Not sure — recommend during audit">Not sure — recommend during audit</option>
+                  <option value="3.5kVA Essential (5kWh Lithium)">3.5kVA Essential (5kWh Lithium)</option>
+                  <option value="5.5kVA Executive (10kWh Lithium)">5.5kVA Executive (10kWh Lithium)</option>
+                  <option value="10kVA Estate System (20kWh Lithium)">10kVA Estate System (20kWh Lithium)</option>
+                  <option value="15kVA – 30kVA+ Commercial">15kVA – 30kVA+ Commercial</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="project-notes" class="block text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600 mb-2">
+                  Key Appliances or Project Notes
+                </label>
+                <textarea
+                  id="project-notes"
+                  rows="4"
+                  placeholder="Mention number of ACs, pumping machine, estate address/axis, or preferred inspection day..."
+                  class="w-full border border-neutral-300 focus:border-obsidian focus:outline-none px-4 py-3.5 text-sm text-obsidian rounded-sm transition-colors"
+                ></textarea>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center bg-obsidian hover:bg-neutral-800 text-white font-semibold text-sm px-8 py-4 rounded-sm transition-colors"
+                >
+                  Send Audit Brief via WhatsApp &rarr;
+                </button>
+                <a
+                  href="mailto:engineering@solispower.ng?subject=Solar%20Site%20Audit%20Request"
+                  class="inline-flex items-center justify-center border border-neutral-300 hover:border-obsidian text-obsidian font-medium text-sm px-6 py-4 rounded-sm transition-colors"
+                >
+                  Email Engineering Desk
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Direct Contact & Regional Offices -->
+        <div class="lg:col-span-5 space-y-8">
+
+          <div class="bg-obsidian text-white p-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-400 mb-4">
+              Direct Engineering Line
+            </p>
+            <p class="font-display text-2xl font-bold tracking-tight">
+              <a href="tel:+2348000000000" class="hover:text-neutral-300 transition-colors">+234 800 000 0000</a>
+            </p>
+            <p class="mt-2 text-sm text-neutral-400">
+              engineering@solispower.ng
+            </p>
+            <div class="mt-6 pt-6 border-t border-white/15 text-xs text-neutral-400 space-y-1.5">
+              <p>Monday – Saturday: 8:00 AM – 6:00 PM WAT</p>
+              <p>Emergency support active for commissioned clients 24/7.</p>
+            </div>
+          </div>
+
+          <div class="border border-neutral-200 p-8 divide-y divide-neutral-200">
+            <div class="pb-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">Lagos Office</p>
+              <p class="mt-1.5 font-display font-bold text-obsidian">Lekki Phase 1</p>
+              <p class="mt-1 text-sm text-neutral-600">Admiralty Way, Lekki Phase 1, Lagos State</p>
+            </div>
+
+            <div class="py-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">Ibadan Office</p>
+              <p class="mt-1.5 font-display font-bold text-obsidian">Ring Road Axis</p>
+              <p class="mt-1 text-sm text-neutral-600">Commercial Plaza, Ring Road, Ibadan, Oyo State</p>
+            </div>
+
+            <div class="pt-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">Abuja Office</p>
+              <p class="mt-1.5 font-display font-bold text-obsidian">Wuse II Desk</p>
+              <p class="mt-1 text-sm text-neutral-600">Adetokunbo Ademola Crescent, Wuse II, FCT Abuja</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-obsidian text-white">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+      <p>&copy; 2026 Solis Power Systems Ltd. All rights reserved.</p>
+      <div class="flex items-center gap-6 text-neutral-400">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="systems.html" class="hover:text-white">Systems</a>
+        <a href="projects.html" class="hover:text-white">Projects</a>
+        <a href="contact.html" class="hover:text-white">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Route structured form brief directly to WhatsApp
+    document.getElementById('audit-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const city = document.getElementById('client-city').value;
+      const property = document.getElementById('property-type').value;
+      const system = document.getElementById('target-system').value;
+      const notes = document.getElementById('project-notes').value.trim() || 'None provided';
+
+      const msg = [
+        'Hello Solis Power, I would like to book a physical site audit.',
+        '',
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Location: ${city}`,
+        `Property Type: ${property}`,
+        `Target System: ${system}`,
+        `Notes: ${notes}`
+      ].join('\n');
+
+      window.open(`https://wa.me/2348000000000?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+  </script>
+</body>
+</html>
